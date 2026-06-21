@@ -217,28 +217,17 @@ const confirmPayment = async () => {
 
     isPaying.value = true
 
-    const result = await orderApi.pay(orderId.value)
+    // 调用支付接口
+    // 响应拦截器已解包，成功时返回 data（可能为 null），失败时抛出异常
+    await orderApi.pay(orderId.value)
 
-    let success = false
-    if (result === 1 || result === true || result === '1' || result === 'success') {
-      success = true
-    } else if (typeof result === 'object') {
-      if (result?.code === 200 || result?.success === true || result?.status === 1) {
-        success = true
-      }
-    }
+    // 如果没有抛出异常，说明支付成功
+    ElMessage.success('支付成功！')
+    orderData.value.orderState = 1
 
-    if (success) {
-      ElMessage.success('支付成功！')
-      orderData.value.orderState = 1
-
-      setTimeout(() => {
-        router.push({ path: '/orderList' })
-      }, 1500)
-    } else {
-      ElMessage.error('支付失败！')
-      isPaying.value = false
-    }
+    setTimeout(() => {
+      router.push({ path: '/orderList' })
+    }, 1500)
   } catch (error) {
     if (error !== 'cancel') {
       ElMessage.error('支付失败，请稍后重试！')

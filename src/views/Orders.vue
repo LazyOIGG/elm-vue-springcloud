@@ -217,11 +217,18 @@ const toPayment = async () => {
   }
 
   try {
+    // 构建订单明细列表
+    const orderDetails = selectedItems.map(item => ({
+      foodId: item.foodId,
+      quantity: item.quantity
+    }))
+
     const orderId = await orderApi.create({
       userId: user.value.userId,
       businessId: businessId.value,
       daId: deliveryAddress.value.daId,
-      orderTotal: totalPrice.value
+      orderTotal: totalPrice.value,
+      list: orderDetails
     })
 
     if (orderId > 0) {
