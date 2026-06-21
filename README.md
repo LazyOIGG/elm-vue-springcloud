@@ -1,283 +1,307 @@
 # 饿了么外卖系统 - 前端项目
 
-## 项目概述
+基于 Vue 3 + Element Plus + Vite 构建的外卖点餐系统前端，配合 Spring Cloud 微服务后端使用。
 
-这是一个基于 Vue 3 + Element Plus 构建的移动端外卖系统前端应用，模拟饿了么核心功能，包括商家浏览、购物车管理、订单处理、用户登录注册等完整业务流程。
+## 🚀 技术栈
 
-## 项目结构
+- **前端框架：** Vue 3 (Composition API)
+- **UI 组件库：** Element Plus
+- **路由管理：** Vue Router 4
+- **HTTP 请求：** Axios
+- **构建工具：** Vite
+- **CSS 框架：** UnoCSS
+- **图标库：** @element-plus/icons-vue
 
-```txt
-src/
-├── components/          # 通用组件
-│   └── Footer.vue      # 底部导航栏
-├── views/              # 页面组件
-│   ├── Index.vue       # 首页
-│   ├── Discover.vue    # 发现页面
-│   ├── BusinessList.vue # 商家列表
-│   ├── BusinessInfo.vue # 商家详情
-│   ├── Login.vue       # 登录页
-│   ├── Register.vue    # 注册页
-│   ├── Orders.vue      # 订单确认页
-│   ├── Payment.vue     # 支付页
-│   ├── OrderList.vue   # 订单列表
-│   ├── UserAddress.vue # 地址管理
-│   ├── AddUserAddress.vue # 添加地址
-│   ├── EditUserAddress.vue # 编辑地址
-│   └── Profile.vue     # 个人中心
-├── router/             # 路由配置
-│   └── index.js        # 路由定义
-├── utils/              # 工具函数
-│   ├── common.js       # 本地存储工具
-│   └── request.js      # HTTP请求封装
-├── App.vue             # 根组件
-└── main.js             # 应用入口
+## 📁 项目结构
+
+```
+elm-vue-springcloud/
+├── public/                    # 静态资源
+├── src/
+│   ├── api/                   # API 接口模块
+│   │   ├── index.js          # 统一导出
+│   │   ├── business.js       # 商家相关接口
+│   │   ├── cart.js           # 购物车接口
+│   │   ├── order.js          # 订单接口
+│   │   ├── address.js        # 地址接口
+│   │   └── user.js           # 用户接口
+│   ├── assets/               # 静态资源（图片等）
+│   │   └── img/              # 图片资源
+│   ├── components/           # 公共组件
+│   │   └── Footer.vue        # 底部导航栏
+│   ├── composables/          # 组合式函数
+│   │   ├── useCart.js        # 购物车逻辑
+│   │   ├── useUser.js        # 用户逻辑
+│   │   └── useOrder.js       # 订单逻辑
+│   ├── router/               # 路由配置
+│   │   └── index.js
+│   ├── utils/                # 工具函数
+│   │   ├── request.js        # Axios 封装
+│   │   ├── storage.js        # 本地存储工具
+│   │   └── format.js         # 格式化工具
+│   ├── views/                # 页面组件
+│   │   ├── Index.vue         # 首页
+│   │   ├── Discover.vue      # 发现页
+│   │   ├── BusinessList.vue  # 商家列表
+│   │   ├── BusinessInfo.vue  # 商家详情
+│   │   ├── Orders.vue        # 确认订单
+│   │   ├── OrderList.vue     # 订单列表
+│   │   ├── Payment.vue       # 支付页面
+│   │   ├── Profile.vue       # 个人中心
+│   │   ├── Login.vue         # 登录页面
+│   │   ├── Register.vue      # 注册页面
+│   │   ├── UserAddress.vue   # 地址管理
+│   │   ├── AddUserAddress.vue    # 新增地址
+│   │   ├── EditUserAddress.vue   # 编辑地址
+│   │   └── FallBack.vue      # 降级页面
+│   ├── App.vue               # 根组件
+│   └── main.js               # 入口文件
+├── .vscode/                  # VS Code 配置
+├── index.html                # HTML 入口
+├── package.json              # 项目配置
+├── vite.config.js            # Vite 配置
+└── README.md                 # 项目说明
 ```
 
-## 核心模块关系
+## 🛠️ 快速开始
 
-### 1. **路由系统 (router/index.js)**
+### 环境要求
 
-- 定义了所有页面的路由映射
-- 采用懒加载优化性能
-- 路由守卫实现页面跳转控制
+- Node.js >= 20.19.0 或 >= 22.12.0
+- npm 或 yarn 或 pnpm
 
-### 2. **状态管理 (SessionStorage/LocalStorage)**
+### 安装依赖
 
-- **SessionStorage**: 存储用户登录状态、临时数据
-- **LocalStorage**: 存储用户偏好设置、地址信息
-- **工具封装**: 在 `common.js` 中统一管理存储操作
-
-### 3. **HTTP请求层 (request.js)**
-
-- 基于 axios 封装的统一请求实例
-- 请求/响应拦截器处理统一逻辑
-- 错误处理和状态码管理
-
-### 4. **UI组件库 (Element Plus)**
-
-- 统一使用 Element Plus 组件
-- 图标库来自 `@element-plus/icons-vue`
-- 响应式设计适配移动端
-
-### 5. **核心业务流**
-
-```txt
-用户浏览流程：
-首页(Index) → 商家列表(BusinessList) → 商家详情(BusinessInfo)
-
-下单流程：
-商品加购 → 订单确认(Orders) → 地址选择(UserAddress) → 支付(Payment) → 订单查看(OrderList)
-
-用户流程：
-登录/注册 → 个人中心(Profile) → 地址管理 → 订单管理
+```bash
+npm install
 ```
 
-## 代码重点解析
+### 启动开发服务器
 
-### 1. **响应式设计**
+```bash
+npm run dev
+```
 
-- 使用 `vw` 单位实现移动端适配
-- 媒体查询和弹性布局
-- Element Plus 的响应式组件
+访问 http://localhost:5173 (默认端口)
 
-### 2. **状态持久化**
+### 构建生产版本
+
+```bash
+npm run build
+```
+
+### 预览生产版本
+
+```bash
+npm run preview
+```
+
+## 🔧 配置说明
+
+### API 配置
+
+编辑 `src/utils/request.js` 修改后端服务地址：
 
 ```javascript
-// 存储用户信息
-sessionStorage.setItem('user', JSON.stringify(user))
-
-// 获取用户信息
-const user = JSON.parse(sessionStorage.getItem('user'))
-```
-
-### 3. **API 调用规范**
-
-```javascript
-// 使用封装的 request 实例
-import request from '../utils/request'
-
-// 统一调用方式
-const response = await request.post('/api/endpoint', data)
-```
-
-### 4. **路由跳转逻辑**
-
-```javascript
-// 带参数跳转
-router.push({
-  path: '/businessInfo',
-  query: { businessId: id }
-})
-
-// 返回上一页
-router.back()
-```
-
-### 5. **购物车管理**
-
-- 实时计算商品总数和总价
-- 本地缓存购物车状态
-- 与后端同步购物车数据
-
-### 6. **表单验证**
-
-- Element Plus 表单组件内置验证
-- 自定义验证规则
-- 前后端双重验证
-
-## 🛠️ 技术栈
-
-- **框架**: Vue 3 + Composition API
-- **UI 库**: Element Plus
-- **路由**: Vue Router 4
-- **HTTP 客户端**: Axios
-- **CSS 工具**: UnoCSS
-- **图标**: Element Plus Icons
-- **构建工具**: Vite
-
-## 功能特性
-
-### 已实现功能
-
-- 用户注册登录
-- 商家浏览与搜索
-- 购物车管理
-- 订单创建与支付
-- 地址管理
-- 订单历史查看
-- 响应式移动端设计
-
-### 🔧 核心组件
-
-#### Footer.vue
-
-- 底部导航栏组件
-- 路由高亮显示
-- 全局页面跳转
-
-#### 页面组件
-
-- 每个视图对应一个业务功能
-- 统一的头部设计风格
-- 状态驱动的UI更新
-
-## 数据流
-
-1. **用户认证**
-
-   ```txt
-   登录页 → 验证用户 → 存储session → 全局可用
-   ```
-
-2. **购物车同步**
-
-   ```txt
-   商品操作 → 更新本地状态 → 同步到后端 → 其他页面获取
-   ```
-
-3. **订单流程**
-
-   ```txt
-   选择商品 → 确认订单 → 选择地址 → 支付 → 更新订单状态
-   ```
-
-## 样式系统
-
-- **Tailwind-like 原子类**: 使用 UnoCSS
-- **响应式断点**: 移动端优先
-- **颜色系统**: 统一的调色板
-- **组件样式**: scoped CSS + 深度选择器
-
-##  配置说明
-
-### 环境配置
-
-```javascript
-// 创建 axios 实例
-/*
-通过在这里切换后端端口使用不同版本的后端服务
-1. localhost:8084: Servlet版
-2. localhost:8085: SpringBoot版
-*/
-
 const request = axios.create({
-  baseURL: 'http://localhost:8085/elm_api',
+  baseURL: 'http://localhost:13000',  // Spring Cloud 网关地址
   timeout: 10000
 })
 ```
 
-### 路由配置
+### 后端服务端口说明
 
-```javascript
-// 路由懒加载
-component: () => import('../views/Index.vue')
-```
+| 服务 | 端口 | 说明 |
+|------|------|------|
+| Gateway | 13000 | API 网关 |
+| Service_Business | 15001 | 商家服务 |
+| Service_Cart | 15002 | 购物车服务 |
+| Service_Order | 15003 | 订单服务 |
+| Service_User | 15004 | 用户服务 |
 
-## 开发指南
+## 📱 功能模块
 
-### 运行项目
+### 1. 首页
+- 定位显示
+- 搜索功能
+- 分类导航（10个分类）
+- 品质套餐横幅
+- 超级会员横幅
+- 附近商家列表
 
-```bash
-# 安装依赖
-npm install
+### 2. 发现页
+- 全部商家展示
+- 商家搜索（开发中）
 
-# 开发模式
-npm run dev
+### 3. 商家详情
+- 商家信息展示
+- 菜品列表
+- 购物车功能（添加/删除/修改数量）
+- 实时价格计算
+- 去结算功能
 
-# 生产构建
-npm run build
-```
+### 4. 订单功能
+- 确认订单页面
+- 选择收货地址
+- 订单列表（待支付/已完成）
+- 订单明细查看
+- 支付功能
+
+### 5. 个人中心
+- 用户信息展示
+- 订单统计
+- 订单列表入口
+- 地址管理入口
+- 退出登录
+
+### 6. 地址管理
+- 地址列表
+- 新增地址
+- 编辑地址
+- 删除地址
+- 设置默认地址
+
+### 7. 用户认证
+- 用户登录
+- 用户注册
+- Token 管理
+
+## 🔌 API 接口
+
+### 商家相关
+- `POST /BusinessController/listBusinessByOrderTypeId` - 按分类查商家
+- `POST /BusinessController/getBusinessById` - 查商家详情
+- `POST /FoodController/listFoodByBusinessId` - 查商家食品列表
+- `POST /FoodController/getFoodById` - 查食品详情
+
+### 购物车相关
+- `POST /CartController/listCart` - 查询购物车
+- `POST /CartController/saveCart` - 添加购物车
+- `PUT /CartController/updateCart` - 更新购物车
+- `DELETE /CartController/removeCart` - 删除购物车项
+
+### 订单相关
+- `POST /OrdersController/createOrders` - 创建订单
+- `POST /OrdersController/getOrdersById` - 订单详情（含明细）
+- `POST /OrdersController/listOrdersByUserId` - 用户订单列表
+- `POST /OrdersController/payOrders` - 支付订单
+
+### 地址相关
+- `POST /DeliveryAddressController/saveDeliveryAddress` - 新增地址
+- `POST /DeliveryAddressController/getDeliveryAddressById` - 地址详情
+- `POST /DeliveryAddressController/listDeliveryAddressByUserId` - 用户地址列表
+- `PUT /DeliveryAddressController/updateDeliveryAddress` - 更新地址
+- `DELETE /DeliveryAddressController/removeDeliveryAddress` - 删除地址
+
+### 用户相关
+- `POST /UserController/login` - 用户登录
+- `POST /UserController/register` - 用户注册
+- `POST /UserController/checkUserId` - 检查用户是否存在
+
+## 🎨 页面路由
+
+| 路径 | 页面 | 说明 |
+|------|------|------|
+| `/` | Index | 首页（重定向） |
+| `/index` | Index | 首页 |
+| `/discover` | Discover | 发现页 |
+| `/businessList` | BusinessList | 商家列表 |
+| `/businessInfo` | BusinessInfo | 商家详情 |
+| `/orders` | Orders | 确认订单 |
+| `/orderList` | OrderList | 订单列表 |
+| `/payment` | Payment | 支付页面 |
+| `/profile` | Profile | 个人中心 |
+| `/login` | Login | 登录页面 |
+| `/register` | Register | 注册页面 |
+| `/userAddress` | UserAddress | 地址管理 |
+| `/addUserAddress` | AddUserAddress | 新增地址 |
+| `/editUserAddress` | EditUserAddress | 编辑地址 |
+| `/fallback` | FallBack | 降级页面 |
+
+## 📦 依赖说明
+
+### 生产依赖
+- `vue` - Vue 3 核心
+- `vue-router` - 路由管理
+- `element-plus` - UI 组件库
+- `@element-plus/icons-vue` - 图标库
+- `axios` - HTTP 客户端
+- `qs` - 查询字符串处理
+
+### 开发依赖
+- `vite` - 构建工具
+- `@vitejs/plugin-vue` - Vue 插件
+- `unocss` - 原子化 CSS
+- `@unocss/reset` - CSS 重置
+- `vite-plugin-vue-devtools` - Vue 开发者工具
+
+## 🔐 认证机制
+
+- 登录成功后，后端返回 Token
+- Token 存储在 `sessionStorage`
+- 请求拦截器自动添加 `Authorization` 头
+- 401 错误自动跳转登录页
+
+## 💡 开发说明
 
 ### 添加新页面
+1. 在 `src/views/` 创建 Vue 组件
+2. 在 `src/router/index.js` 添加路由配置
+3. 如需 API，在 `src/api/` 添加接口
 
-1. 在 `views/` 目录创建 Vue 组件
-2. 在 `router/index.js` 中注册路由
-3. 按需添加到 `Footer.vue` 导航中
+### 添加新 API
+1. 在 `src/api/` 目录创建或编辑接口文件
+2. 使用 `request` 对象发送请求
+3. 在 `src/api/index.js` 中统一导出
 
-### API 调用规范
+### 样式说明
+- 使用 UnoCSS 原子化类名
+- 支持响应式设计（vw 单位适配移动端）
+- Element Plus 组件样式可通过深度选择器覆盖
 
-1. 始终从 `utils/request` 导入请求实例
-2. 使用 async/await 处理异步
-3. 统一错误处理
+## 🐛 常见问题
 
-## 注意事项
+### 1. 页面空白
+- 检查后端服务是否启动
+- 检查 API 地址配置是否正确
+- 查看浏览器控制台错误信息
 
-1. **存储管理**
-   - SessionStorage 用于会话数据
-   - LocalStorage 用于持久化数据
-   - 注意存储大小限制
+### 2. 接口 404
+- 检查网关路由配置
+- 确认服务已注册到 Eureka
+- 检查接口路径是否正确
 
-2. **性能优化**
-   - 路由懒加载
-   - 图片懒加载
-   - 请求节流
+### 3. 登录失败
+- 检查用户服务是否正常
+- 确认数据库连接正常
+- 查看后端日志
 
-3. **安全考虑**
-   - 输入验证
-   - XSS 防护
-   - 敏感信息不存储在前端
+## 📝 更新日志
 
-4. **兼容性**
-   - 现代浏览器支持
-   - 移动端适配
-   - 触摸事件处理
+### 2026-06-21
+- ✅ 修复订单页面无法显示订单信息的问题
+- ✅ 修复订单页面空状态样式问题
+- ✅ 统一所有页面使用 API 模块
+- ✅ 修复购物车相关接口调用问题
+- ✅ 修复地址管理相关接口调用问题
+- ✅ 添加 README 文档
 
-## 后端对接
+### 2026-06-18
+- ✅ 统一页面容器样式
+- ✅ 完善前端功能
 
-项目默认对接以下 API 接口：
+## 📄 许可证
 
-- 用户相关：`UserController`
-- 商家相关：`BusinessController`
-- 食品相关：`FoodController`
-- 购物车：`CartController`
-- 订单：`OrdersController`
-- 地址：`DeliveryAddressController`
+MIT License
 
-## 项目亮点
+## 👥 贡献者
 
-1. **模块化设计**: 清晰的组件分离
-2. **代码复用**: 工具函数和组件高度复用
-3. **错误处理**: 完善的异常处理机制
-4. **用户体验**: 流畅的页面过渡和交互
-5. **代码规范**: 统一的代码风格和命名约定
+- LazyOIGG
 
+## 🔗 相关项目
+
+- 后端项目：`E:\Code\Service\Elm_SpringCloud`
+
+---
+
+**注意：** 使用本项目前，请确保后端 Spring Cloud 微服务项目已正确启动并注册到 Eureka。

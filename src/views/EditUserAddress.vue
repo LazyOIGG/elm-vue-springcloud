@@ -81,7 +81,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { ArrowLeft } from '@element-plus/icons-vue'
-import request from '../utils/request'
+import {addressApi} from '@/api'
 import Footer from '../components/Footer.vue'
 
 const route = useRoute()
@@ -100,10 +100,8 @@ const getSessionStorage = (key) => {
 // 获取地址详情
 const fetchDeliveryAddress = async () => {
   try {
-    const response = await request.post(
-      'DeliveryAddressController/getDeliveryAddressById',
-      { daId: daId.value }
-    )
+    // 使用封装好的 API，发送纯数字而不是对象
+    const response = await addressApi.getById(daId.value)
     deliveryAddress.value = response
   } catch (error) {
     ElMessage.error('获取地址详情失败')
@@ -126,10 +124,8 @@ const editUserAddress = async () => {
   }
 
   try {
-    const response = await request.put(
-      'DeliveryAddressController/updateDeliveryAddress',
-      deliveryAddress.value
-    )
+    // 使用封装好的 API
+    const response = await addressApi.update(deliveryAddress.value)
     if (response > 0) {
       ElMessage.success('地址更新成功！')
       router.push({

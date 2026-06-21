@@ -93,7 +93,7 @@ import {
   Location,
   Plus
 } from '@element-plus/icons-vue'
-import request from '../utils/request'
+import {addressApi} from '@/api'
 
 const route = useRoute()
 const router = useRouter()
@@ -134,10 +134,8 @@ const fetchDeliveryAddresses = async () => {
   }
 
   try {
-    const response = await request.post(
-      'DeliveryAddressController/listDeliveryAddressByUserId',
-      { userId: user.userId }
-    )
+    // 使用封装好的 API，发送纯字符串而不是对象
+    const response = await addressApi.listByUserId(user.userId)
     deliveryAddressArr.value = response
   } catch (error) {
     ElMessage.error('获取地址列表失败')
@@ -194,10 +192,8 @@ const removeUserAddress = async (daId) => {
       }
     )
 
-    const response = await request.delete(
-      'DeliveryAddressController/removeDeliveryAddress',
-      { data: { daId } }
-    )
+    // 使用封装好的 API
+    const response = await addressApi.remove(daId)
 
     if (response > 0) {
       const user = getSessionStorage('user')

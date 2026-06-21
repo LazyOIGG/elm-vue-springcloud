@@ -37,7 +37,7 @@
               <div class="flex justify-between items-center mb-2vw">
                 <div class="flex items-center">
                   <el-icon class="text-blue-500 mr-2vw"><Shop /></el-icon>
-                  <span class="text-4vw font-bold text-gray-800">{{ item.business.businessName }}</span>
+                  <span class="text-4vw font-bold text-gray-800">{{ item.business?.businessName || '商家加载中...' }}</span>
                 </div>
                 <el-button
                   @click="goToPayment(item.orderId)"
@@ -58,15 +58,15 @@
             <div v-show="item.isShowDetailet" class="p-3vw bg-gray-50">
               <div
                 v-for="odItem in item.list"
-                :key="odItem.food.foodId"
+                :key="odItem.food?.foodId || odItem.foodId"
                 class="flex justify-between items-center py-1.5vw border-b border-gray-200 last:border-0"
               >
-                <span class="text-3.2vw text-gray-700">{{ odItem.food.foodName }} × {{ odItem.quantity }}</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ odItem.food.foodPrice * odItem.quantity }}</span>
+                <span class="text-3.2vw text-gray-700">{{ odItem.food?.foodName || '食品信息加载中...' }} × {{ odItem.quantity }}</span>
+                <span class="text-3.2vw text-gray-800 font-medium">¥{{ (odItem.food?.foodPrice || odItem.foodPrice || 0) * odItem.quantity }}</span>
               </div>
               <div class="flex justify-between items-center py-1.5vw">
                 <span class="text-3.2vw text-gray-700">配送费</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ item.business.deliveryPrice }}</span>
+                <span class="text-3.2vw text-gray-800 font-medium">¥{{ item.business?.deliveryPrice || 0 }}</span>
               </div>
             </div>
 
@@ -105,7 +105,7 @@
               <div class="flex justify-between items-center mb-2vw">
                 <div class="flex items-center">
                   <el-icon class="text-green-500 mr-2vw"><Shop /></el-icon>
-                  <span class="text-4vw font-bold text-gray-800">{{ item.business.businessName }}</span>
+                  <span class="text-4vw font-bold text-gray-800">{{ item.business?.businessName || '商家加载中...' }}</span>
                 </div>
                 <span class="px-2vw py-0.5vw bg-green-100 text-green-600 text-2.8vw rounded-full">
                   已支付
@@ -121,15 +121,15 @@
             <div v-show="item.isShowDetailet" class="p-3vw bg-gray-50">
               <div
                 v-for="odItem in item.list"
-                :key="odItem.food.foodId"
+                :key="odItem.food?.foodId || odItem.foodId"
                 class="flex justify-between items-center py-1.5vw border-b border-gray-200 last:border-0"
               >
-                <span class="text-3.2vw text-gray-700">{{ odItem.food.foodName }} × {{ odItem.quantity }}</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ odItem.food.foodPrice * odItem.quantity }}</span>
+                <span class="text-3.2vw text-gray-700">{{ odItem.food?.foodName || '食品信息加载中...' }} × {{ odItem.quantity }}</span>
+                <span class="text-3.2vw text-gray-800 font-medium">¥{{ (odItem.food?.foodPrice || odItem.foodPrice || 0) * odItem.quantity }}</span>
               </div>
               <div class="flex justify-between items-center py-1.5vw">
                 <span class="text-3.2vw text-gray-700">配送费</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ item.business.deliveryPrice }}</span>
+                <span class="text-3.2vw text-gray-800 font-medium">¥{{ item.business?.deliveryPrice || 0 }}</span>
               </div>
             </div>
 
@@ -148,7 +148,7 @@
       </div>
 
       <!-- 空状态 -->
-      <div v-if="orderArr.length === 0" class="mt-20vw text-center">
+      <div v-if="orderArr.length === 0" class="text-center py-20vw">
         <el-icon size="20vw" color="#909399">
           <Document />
         </el-icon>
@@ -173,7 +173,7 @@ import {
   ArrowDown,
   Document
 } from '@element-plus/icons-vue'
-import request from '../utils/request'
+import {orderApi} from '@/api'
 import Footer from '../components/Footer.vue'
 
 const router = useRouter()
@@ -201,10 +201,8 @@ const fetchOrders = async () => {
   if (!user) return
 
   try {
-    const response = await request.post(
-      'OrdersController/listOrdersByUserId',
-      { userId: user.userId }
-    )
+    // 使用封装好的 API，发送纯字符串而不是对象
+    const response = await orderApi.listByUserId(user.userId)
     const result = response.map(order => ({
       ...order,
       isShowDetailet: false

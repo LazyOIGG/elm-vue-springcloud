@@ -133,7 +133,7 @@
 import {ref, onMounted} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
 import {ElMessage} from 'element-plus'
-import request from '../utils/request'
+import {businessApi, cartApi} from '@/api'
 import Footer from '../components/Footer.vue'
 import {
   ArrowLeft,
@@ -162,10 +162,8 @@ const fetchBusinesses = async () => {
   loading.value = true
 
   try {
-    const response = await request.post(
-        'BusinessController/listBusinessByOrderTypeId',
-        {orderTypeId: orderTypeId.value}
-    )
+    // 使用封装好的 API，发送纯数字而不是对象
+    const response = await businessApi.listByOrderTypeId(orderTypeId.value)
 
     // 添加模拟数据
     businessArr.value = Array.isArray(response) ? response.map(business => ({
@@ -191,11 +189,7 @@ const fetchBusinesses = async () => {
 // 查询购物车，统计每个商家的商品数量
 const fetchCart = async (user) => {
   try {
-    const response = await request.post(
-        'CartController/listCart',
-        {userId: user.userId}
-    )
-    const cartArr = response
+    const cartArr = await cartApi.list({userId: user.userId})
 
     businessArr.value.forEach(businessItem => {
       businessItem.quantity = 0

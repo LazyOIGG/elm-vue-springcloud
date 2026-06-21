@@ -81,7 +81,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { ArrowLeft } from '@element-plus/icons-vue'
-import request from '../utils/request'
+import {addressApi} from '@/api'
 import Footer from '../components/Footer.vue'
 
 const route = useRoute()
@@ -129,10 +129,8 @@ const addUserAddress = async () => {
   }
 
   try {
-    const response = await request.post(
-      'DeliveryAddressController/saveDeliveryAddress',
-      addressData
-    )
+    // 使用封装好的 API
+    const response = await addressApi.save(addressData)
     if (response > 0) {
       ElMessage.success('地址添加成功！')
       router.push({

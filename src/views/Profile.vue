@@ -148,7 +148,7 @@ import {
   ArrowRight,
   SwitchButton
 } from '@element-plus/icons-vue'
-import request from '../utils/request'
+import {orderApi} from '@/api'
 import Footer from '../components/Footer.vue'
 
 const router = useRouter()
@@ -172,10 +172,8 @@ const fetchOrderStats = async () => {
   if (!user.value) return
 
   try {
-    const response = await request.post(
-        'OrdersController/listOrdersByUserId',
-        {userId: user.value.userId}
-    )
+    // 使用封装好的 API，发送纯字符串而不是对象
+    const response = await orderApi.listByUserId(user.value.userId)
 
     if (response && Array.isArray(response)) {
       orderCount.value = response.length
