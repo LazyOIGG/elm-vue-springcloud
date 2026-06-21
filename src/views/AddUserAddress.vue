@@ -15,7 +15,7 @@
     </header>
 
     <!-- 表单部分 -->
-    <div class="w-full mt-12vw bg-white rounded-lg shadow-sm mx-3vw">
+    <div class="w-full mt-12vw bg-white rounded-2vw shadow-sm mx-3vw">
       <div class="flex items-center p-4vw border-b border-gray-200">
         <div class="w-20vw text-3.5vw text-gray-700 font-medium">联系人：</div>
         <el-input

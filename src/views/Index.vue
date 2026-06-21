@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-full">
+  <div class="w-full h-full bg-gray-100">
     <!-- 顶部定位栏 -->
     <header class="h-12vw bg-primary flex items-center text-white pl-3vw">
       <div class="mr-2vw">

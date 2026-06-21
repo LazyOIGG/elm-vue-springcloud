@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-full bg-gray-100 fixed inset-0 overflow-hidden">
+  <div class="w-full h-full bg-gray-100">
     <!-- 头部 -->
     <header class="header-primary">
       <el-button

@@ -121,7 +121,8 @@ const goHome = () => {
 
 <style scoped>
 .header-primary {
-  @apply w-full h-12vw bg-primary text-white text-4.5vw flex-center fixed left-0 top-0 z-1000 shadow-md;
+  @apply w-full h-12vw bg-gradient-to-r from-blue-500 to-blue-600
+  flex items-center justify-between px-4vw fixed top-0 left-0 z-1000 shadow-md;
 }
 
 /* 隐藏滚动条但保持滚动功能 */

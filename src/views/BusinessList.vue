@@ -1,8 +1,7 @@
 <template>
   <div class="w-full h-full bg-gray-100">
     <!-- 头部 -->
-    <header
-        class="w-full h-12vw bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-between px-4vw fixed top-0 left-0 z-1000 shadow-md">
+    <header class="header-primary">
       <div class="flex-1 flex items-center">
         <el-button
             @click="router.back()"
@@ -225,6 +224,11 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.header-primary {
+  @apply w-full h-12vw bg-gradient-to-r from-blue-500 to-blue-600
+  flex items-center justify-between px-4vw fixed top-0 left-0 z-1000 shadow-md;
+}
+
 /* 自定义样式 */
 .line-clamp-2 {
   display: -webkit-box;
