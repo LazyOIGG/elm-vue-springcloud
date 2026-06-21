@@ -37,7 +37,7 @@
               <div class="flex justify-between items-center mb-2vw">
                 <div class="flex items-center">
                   <el-icon class="text-blue-500 mr-2vw"><Shop /></el-icon>
-                  <span class="text-4vw font-bold text-gray-800">{{ item.business?.businessName || '商家加载中...' }}</span>
+                  <span class="text-4vw font-bold text-gray-800">{{ item.business?.businessName }}</span>
                 </div>
                 <el-button
                   @click="goToPayment(item.orderId)"
@@ -72,7 +72,7 @@
                   />
                   <!-- 商品信息 -->
                   <div class="flex-1 min-w-0">
-                    <p class="text-3.5vw text-gray-800 font-medium truncate">{{ odItem.food?.foodName || '食品信息加载中...' }}</p>
+                    <p class="text-3.5vw text-gray-800 font-medium truncate">{{ odItem.food?.foodName }}</p>
                     <p class="text-2.8vw text-gray-500 mt-0.5vw">单价: ¥{{ (odItem.food?.foodPrice || 0).toFixed(2) }}</p>
                     <p class="text-2.8vw text-gray-500">数量: {{ odItem.quantity }}</p>
                   </div>
@@ -113,7 +113,7 @@
                   </div>
                   <div class="flex justify-between">
                     <span class="text-3vw text-gray-600">商家名称</span>
-                    <span class="text-3vw text-gray-800">{{ item.business?.businessName || '商家加载中...' }}</span>
+                    <span class="text-3vw text-gray-800">{{ item.business?.businessName }}</span>
                   </div>
                 </div>
               </div>
@@ -184,7 +184,7 @@
                   />
                   <!-- 商品信息 -->
                   <div class="flex-1 min-w-0">
-                    <p class="text-3.5vw text-gray-800 font-medium truncate">{{ odItem.food?.foodName || '食品信息加载中...' }}</p>
+                    <p class="text-3.5vw text-gray-800 font-medium truncate">{{ odItem.food?.foodName }}</p>
                     <p class="text-2.8vw text-gray-500 mt-0.5vw">单价: ¥{{ (odItem.food?.foodPrice || 0).toFixed(2) }}</p>
                     <p class="text-2.8vw text-gray-500">数量: {{ odItem.quantity }}</p>
                   </div>
@@ -225,7 +225,7 @@
                   </div>
                   <div class="flex justify-between">
                     <span class="text-3vw text-gray-600">商家名称</span>
-                    <span class="text-3vw text-gray-800">{{ item.business?.businessName || '商家加载中...' }}</span>
+                    <span class="text-3vw text-gray-800">{{ item.business?.businessName }}</span>
                   </div>
                   <div class="flex justify-between">
                     <span class="text-3vw text-gray-600">支付时间</span>
