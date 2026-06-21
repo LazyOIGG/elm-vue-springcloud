@@ -21,6 +21,16 @@
     </li>
 
     <li
+      @click="toCart"
+      :class="['flex flex-col justify-center items-center cursor-pointer user-select-none flex-1', isActive('/cart') ? 'text-blue-500' : 'text-gray-500 hover:text-blue-500']"
+    >
+      <el-icon class="text-5vw mb-1vw">
+        <ShoppingCart />
+      </el-icon>
+      <span class="text-2.8vw">购物车</span>
+    </li>
+
+    <li
       @click="toOrderList"
       :class="['flex flex-col justify-center items-center cursor-pointer user-select-none flex-1', isActive('/orderList') ? 'text-blue-500' : 'text-gray-500 hover:text-blue-500']"
     >
@@ -48,7 +58,8 @@ import {
   HomeFilled,
   Compass,
   Document,
-  User
+  User,
+  ShoppingCart
 } from '@element-plus/icons-vue'
 
 const router = useRouter()
@@ -64,6 +75,10 @@ const toIndex = () => {
 
 const toDiscover = () => {
   router.push({ path: '/discover' })
+}
+
+const toCart = () => {
+  router.push({ path: '/cart' })
 }
 
 const toOrderList = () => {

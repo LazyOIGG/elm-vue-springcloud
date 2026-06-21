@@ -19,6 +19,15 @@ const orderApi = {
   },
 
   /**
+   * 批量创建订单
+   * @param {Array} ordersList - 订单列表
+   * @returns {Promise<Array<number>>} 订单ID列表
+   */
+  createBatch(ordersList) {
+    return request.post('/OrdersController/createBatchOrders', ordersList)
+  },
+
+  /**
    * 获取订单详情（含明细）
    * @param {number} orderId - 订单ID
    * @returns {Promise<Object>} 订单详情

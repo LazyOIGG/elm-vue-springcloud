@@ -18,6 +18,11 @@ const router = createRouter({
             component: () => import('../views/Discover.vue')
         },
         {
+            path: '/cart',
+            name: 'cart',
+            component: () => import('../views/CartList.vue')
+        },
+        {
             path: '/businessList',
             name: 'businessList',
             component: () => import('../views/BusinessList.vue')
