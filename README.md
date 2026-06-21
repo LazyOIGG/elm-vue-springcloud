@@ -111,13 +111,13 @@ const request = axios.create({
 
 ### 后端服务端口说明
 
-| 服务 | 端口 | 说明 |
-|------|------|------|
-| Gateway | 13000 | API 网关 |
-| Service_Business | 15001 | 商家服务 |
-| Service_Cart | 15002 | 购物车服务 |
-| Service_Order | 15003 | 订单服务 |
-| Service_User | 15004 | 用户服务 |
+| 服务               | 端口    | 说明     |
+|------------------|-------|--------|
+| Gateway          | 13000 | API 网关 |
+| Service_Business | 15001 | 商家服务   |
+| Service_Cart     | 15002 | 购物车服务  |
+| Service_Order    | 15003 | 订单服务   |
+| Service_User     | 15004 | 用户服务   |
 
 ## 📱 功能模块
 
@@ -131,7 +131,7 @@ const request = axios.create({
 
 ### 2. 发现页
 - 全部商家展示
-- 商家搜索（开发中）
+- 商家搜索（支持关键词搜索、热门搜索标签）
 
 ### 3. 商家详情
 - 商家信息展示
@@ -200,23 +200,23 @@ const request = axios.create({
 
 ## 🎨 页面路由
 
-| 路径 | 页面 | 说明 |
-|------|------|------|
-| `/` | Index | 首页（重定向） |
-| `/index` | Index | 首页 |
-| `/discover` | Discover | 发现页 |
-| `/businessList` | BusinessList | 商家列表 |
-| `/businessInfo` | BusinessInfo | 商家详情 |
-| `/orders` | Orders | 确认订单 |
-| `/orderList` | OrderList | 订单列表 |
-| `/payment` | Payment | 支付页面 |
-| `/profile` | Profile | 个人中心 |
-| `/login` | Login | 登录页面 |
-| `/register` | Register | 注册页面 |
-| `/userAddress` | UserAddress | 地址管理 |
-| `/addUserAddress` | AddUserAddress | 新增地址 |
-| `/editUserAddress` | EditUserAddress | 编辑地址 |
-| `/fallback` | FallBack | 降级页面 |
+| 路径                 | 页面              | 说明      |
+|--------------------|-----------------|---------|
+| `/`                | Index           | 首页（重定向） |
+| `/index`           | Index           | 首页      |
+| `/discover`        | Discover        | 发现页     |
+| `/businessList`    | BusinessList    | 商家列表    |
+| `/businessInfo`    | BusinessInfo    | 商家详情    |
+| `/orders`          | Orders          | 确认订单    |
+| `/orderList`       | OrderList       | 订单列表    |
+| `/payment`         | Payment         | 支付页面    |
+| `/profile`         | Profile         | 个人中心    |
+| `/login`           | Login           | 登录页面    |
+| `/register`        | Register        | 注册页面    |
+| `/userAddress`     | UserAddress     | 地址管理    |
+| `/addUserAddress`  | AddUserAddress  | 新增地址    |
+| `/editUserAddress` | EditUserAddress | 编辑地址    |
+| `/fallback`        | FallBack        | 降级页面    |
 
 ## 📦 依赖说明
 
@@ -279,6 +279,10 @@ const request = axios.create({
 ## 📝 更新日志
 
 ### 2026-06-21
+- ✅ 修复后端订单详情无法显示商家信息和商品明细的问题
+- ✅ 修复后端新增地址服务返回值不匹配的问题
+- ✅ 统一所有页面顶栏风格（三栏布局：返回按钮-标题-操作区）
+- ✅ 为发现页和商家列表页添加搜索对话框功能
 - ✅ 修复订单页面无法显示订单信息的问题
 - ✅ 修复订单页面空状态样式问题
 - ✅ 统一所有页面使用 API 模块

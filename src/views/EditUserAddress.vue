@@ -2,16 +2,20 @@
   <div class="w-full h-full bg-gray-100">
     <!-- 头部 -->
     <header class="header-primary">
-      <el-button
-        @click="router.back()"
-        type="primary"
-        :icon="ArrowLeft"
-        size="large"
-        circle
-        class="!p-0 !w-8vw !h-8vw !bg-transparent !border-0 !shadow-none hover:!bg-blue-400"
-      />
-      <h1 class="text-4.5vw text-white font-bold">编辑送货地址</h1>
-      <div class="w-8vw"></div>
+      <div class="flex-1 flex items-center">
+        <el-button
+          @click="router.back()"
+          type="primary"
+          :icon="ArrowLeft"
+          size="large"
+          circle
+          class="!p-0 !w-8vw !h-8vw !bg-transparent !border-0 !shadow-none hover:!bg-blue-400"
+        />
+      </div>
+      <div class="flex-1 text-center">
+        <h1 class="text-4.5vw text-white font-bold">编辑送货地址</h1>
+      </div>
+      <div class="flex-1"></div>
     </header>
 
     <!-- 表单部分 -->

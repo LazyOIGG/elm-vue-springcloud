@@ -24,7 +24,7 @@
             size="large"
             circle
             class="!p-0 !w-8vw !h-8vw !bg-transparent !border-0 !shadow-none hover:!bg-blue-400"
-            @click="handleSearch"
+            @click="showSearchDialog"
         />
       </div>
     </header>
@@ -127,6 +127,70 @@
 
     <!-- 底部菜单 -->
     <Footer/>
+
+    <!-- 搜索对话框 -->
+    <el-dialog
+        v-model="searchDialogVisible"
+        title="搜索商家"
+        width="90%"
+        align-center
+        class="rounded-3vw"
+    >
+      <div class="px-2vw">
+        <el-input
+            v-model="searchKeyword"
+            placeholder="请输入商家名称、商品名称"
+            size="large"
+            class="mb-3vw"
+            @keyup.enter="handleSearch"
+        >
+          <template #append>
+            <el-button type="primary" @click="handleSearch">
+              <el-icon>
+                <Search/>
+              </el-icon>
+            </el-button>
+          </template>
+        </el-input>
+
+        <div v-if="searchResult.length > 0">
+          <h3 class="text-4vw text-gray-800 font-bold mb-2vw">搜索结果</h3>
+          <ul class="max-h-50vh overflow-y-auto">
+            <li
+                v-for="item in searchResult"
+                :key="item.businessId"
+                @click="toBusinessInfoFromSearch(item.businessId)"
+                class="flex p-2vw mb-2vw bg-gray-50 rounded-2vw cursor-pointer hover:bg-blue-50 transition-colors"
+            >
+              <img :src="item.businessImg" class="w-12vw h-12vw rounded-2vw object-cover mr-2vw"/>
+              <div>
+                <h4 class="text-3.5vw text-gray-800 font-bold mb-0.5vw">{{ item.businessName }}</h4>
+                <p class="text-3vw text-gray-500">{{ item.businessExplain }}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div v-else-if="searchKeyword && !searching">
+          <p class="text-3.5vw text-gray-500 text-center py-5vw">未找到相关商家</p>
+        </div>
+
+        <!-- 热门搜索 -->
+        <div v-if="!searchKeyword && searchResult.length === 0" class="mt-3vw">
+          <h3 class="text-4vw text-gray-800 font-bold mb-2vw">热门搜索</h3>
+          <div class="flex flex-wrap gap-2vw">
+            <span
+                v-for="tag in hotSearchTags"
+                :key="tag"
+                @click="searchKeyword = tag; handleSearch()"
+                class="px-3vw py-1.5vw bg-gray-100 text-3.2vw text-gray-700 rounded-2vw cursor-pointer hover:bg-blue-100 hover:text-blue-600 transition-colors"
+            >
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -148,6 +212,16 @@ const router = useRouter()
 
 const businessArr = ref([])
 const loading = ref(false)
+const searchDialogVisible = ref(false)
+const searchKeyword = ref('')
+const searchResult = ref([])
+const searching = ref(false)
+
+// 热门搜索标签
+const hotSearchTags = ref([
+  '火锅', '奶茶', '炸鸡', '披萨', '烧烤',
+  '寿司', '咖啡', '甜品', '快餐', '小吃'
+])
 
 // SessionStorage 方法
 const getSessionStorage = (key) => {
@@ -238,9 +312,47 @@ const toBusinessInfo = (businessId) => {
   })
 }
 
-// 搜索处理
-const handleSearch = () => {
-  ElMessage.info('搜索功能开发中...')
+// 显示搜索对话框
+const showSearchDialog = () => {
+  searchDialogVisible.value = true
+  searchKeyword.value = ''
+  searchResult.value = []
+}
+
+// 搜索商家
+const handleSearch = async () => {
+  if (!searchKeyword.value.trim()) {
+    ElMessage.warning('请输入搜索关键词')
+    return
+  }
+
+  searching.value = true
+  try {
+    // 前端过滤搜索
+    searchResult.value = businessArr.value.filter(item => {
+      const keyword = searchKeyword.value.toLowerCase()
+      return item.businessName.toLowerCase().includes(keyword) ||
+          item.businessExplain.toLowerCase().includes(keyword)
+    })
+
+    if (searchResult.value.length === 0) {
+      ElMessage.info('未找到相关商家')
+    }
+  } catch (error) {
+    console.error('搜索失败:', error)
+    ElMessage.error('搜索失败，请稍后重试')
+  } finally {
+    searching.value = false
+  }
+}
+
+// 从搜索结果跳转商家详情页
+const toBusinessInfoFromSearch = (businessId) => {
+  searchDialogVisible.value = false
+  router.push({
+    path: '/businessInfo',
+    query: {businessId}
+  })
 }
 
 onMounted(() => {
