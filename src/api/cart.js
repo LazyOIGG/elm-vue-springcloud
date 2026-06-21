@@ -51,6 +51,17 @@ const cartApi = {
    */
   remove(cart) {
     return request.delete('/CartController/removeCart', { data: cart })
+  },
+
+  /**
+   * 清空购物车
+   * @param {Object} params - 参数
+   * @param {string} params.userId - 用户ID
+   * @param {number} params.businessId - 商家ID
+   * @returns {Promise<string>} 操作结果
+   */
+  clear(params) {
+    return request.post('/CartController/clearCart', params)
   }
 }
 

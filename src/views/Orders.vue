@@ -232,6 +232,17 @@ const toPayment = async () => {
     })
 
     if (orderId > 0) {
+      // 订单创建成功，清空当前商家的购物车
+      try {
+        await cartApi.clear({
+          userId: user.value.userId,
+          businessId: businessId.value
+        })
+      } catch (clearError) {
+        console.error('清空购物车失败:', clearError)
+        // 即使清空购物车失败，也继续跳转到支付页面
+      }
+
       router.push({
         path: '/payment',
         query: { orderId }

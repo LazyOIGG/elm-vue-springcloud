@@ -56,17 +56,66 @@
 
             <!-- 订单明细 -->
             <div v-show="item.isShowDetailet" class="p-3vw bg-gray-50">
-              <div
-                v-for="odItem in item.list"
-                :key="odItem.food?.foodId || odItem.foodId"
-                class="flex justify-between items-center py-1.5vw border-b border-gray-200 last:border-0"
-              >
-                <span class="text-3.2vw text-gray-700">{{ odItem.food?.foodName || '食品信息加载中...' }} × {{ odItem.quantity }}</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ (odItem.food?.foodPrice || odItem.foodPrice || 0) * odItem.quantity }}</span>
+              <!-- 商品列表 -->
+              <div class="mb-3vw">
+                <div class="text-3vw text-gray-500 mb-2vw">商品明细</div>
+                <div
+                  v-for="odItem in item.list"
+                  :key="odItem.food?.foodId || odItem.foodId"
+                  class="flex items-center py-2vw border-b border-gray-200 last:border-0"
+                >
+                  <!-- 商品图片 -->
+                  <img
+                    :src="odItem.food?.foodImg || 'https://via.placeholder.com/80x80/F3F4F6/6B7280?text=Food'"
+                    class="w-14vw h-14vw rounded-2vw object-cover flex-shrink-0 mr-2vw"
+                    @error="(e) => e.target.src = 'https://via.placeholder.com/80x80/F3F4F6/6B7280?text=Food'"
+                  />
+                  <!-- 商品信息 -->
+                  <div class="flex-1 min-w-0">
+                    <p class="text-3.5vw text-gray-800 font-medium truncate">{{ odItem.food?.foodName || '食品信息加载中...' }}</p>
+                    <p class="text-2.8vw text-gray-500 mt-0.5vw">单价: ¥{{ (odItem.food?.foodPrice || 0).toFixed(2) }}</p>
+                    <p class="text-2.8vw text-gray-500">数量: {{ odItem.quantity }}</p>
+                  </div>
+                  <!-- 小计 -->
+                  <div class="flex-shrink-0 text-right">
+                    <p class="text-3.5vw text-orange-500 font-bold">¥{{ ((odItem.food?.foodPrice || 0) * odItem.quantity).toFixed(2) }}</p>
+                  </div>
+                </div>
               </div>
-              <div class="flex justify-between items-center py-1.5vw">
-                <span class="text-3.2vw text-gray-700">配送费</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ item.business?.deliveryPrice || 0 }}</span>
+
+              <!-- 费用汇总 -->
+              <div class="bg-white rounded-2vw p-3vw">
+                <div class="flex justify-between items-center py-1.5vw">
+                  <span class="text-3.2vw text-gray-600">商品小计</span>
+                  <span class="text-3.2vw text-gray-800">¥{{ calculateFoodTotal(item.list).toFixed(2) }}</span>
+                </div>
+                <div class="flex justify-between items-center py-1.5vw">
+                  <span class="text-3.2vw text-gray-600">配送费</span>
+                  <span class="text-3.2vw text-gray-800">¥{{ (item.business?.deliveryPrice || 0).toFixed(2) }}</span>
+                </div>
+                <div class="flex justify-between items-center py-2vw border-t border-gray-200 mt-1vw">
+                  <span class="text-3.5vw text-gray-800 font-bold">订单总价</span>
+                  <span class="text-4vw text-orange-500 font-bold">¥{{ (item.orderTotal || 0).toFixed(2) }}</span>
+                </div>
+              </div>
+
+              <!-- 订单信息 -->
+              <div class="mt-3vw bg-white rounded-2vw p-3vw">
+                <div class="text-3vw text-gray-500 mb-2vw">订单信息</div>
+                <div class="space-y-1.5vw">
+                  <div class="flex justify-between">
+                    <span class="text-3vw text-gray-600">订单编号</span>
+                    <span class="text-3vw text-gray-800">{{ item.orderId }}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-3vw text-gray-600">下单时间</span>
+                    <span class="text-3vw text-gray-800">{{ item.orderDate || '暂无' }}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-3vw text-gray-600">商家名称</span>
+                    <span class="text-3vw text-gray-800">{{ item.business?.businessName || '商家加载中...' }}</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -119,17 +168,70 @@
 
             <!-- 订单明细 -->
             <div v-show="item.isShowDetailet" class="p-3vw bg-gray-50">
-              <div
-                v-for="odItem in item.list"
-                :key="odItem.food?.foodId || odItem.foodId"
-                class="flex justify-between items-center py-1.5vw border-b border-gray-200 last:border-0"
-              >
-                <span class="text-3.2vw text-gray-700">{{ odItem.food?.foodName || '食品信息加载中...' }} × {{ odItem.quantity }}</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ (odItem.food?.foodPrice || odItem.foodPrice || 0) * odItem.quantity }}</span>
+              <!-- 商品列表 -->
+              <div class="mb-3vw">
+                <div class="text-3vw text-gray-500 mb-2vw">商品明细</div>
+                <div
+                  v-for="odItem in item.list"
+                  :key="odItem.food?.foodId || odItem.foodId"
+                  class="flex items-center py-2vw border-b border-gray-200 last:border-0"
+                >
+                  <!-- 商品图片 -->
+                  <img
+                    :src="odItem.food?.foodImg || 'https://via.placeholder.com/80x80/F3F4F6/6B7280?text=Food'"
+                    class="w-14vw h-14vw rounded-2vw object-cover flex-shrink-0 mr-2vw"
+                    @error="(e) => e.target.src = 'https://via.placeholder.com/80x80/F3F4F6/6B7280?text=Food'"
+                  />
+                  <!-- 商品信息 -->
+                  <div class="flex-1 min-w-0">
+                    <p class="text-3.5vw text-gray-800 font-medium truncate">{{ odItem.food?.foodName || '食品信息加载中...' }}</p>
+                    <p class="text-2.8vw text-gray-500 mt-0.5vw">单价: ¥{{ (odItem.food?.foodPrice || 0).toFixed(2) }}</p>
+                    <p class="text-2.8vw text-gray-500">数量: {{ odItem.quantity }}</p>
+                  </div>
+                  <!-- 小计 -->
+                  <div class="flex-shrink-0 text-right">
+                    <p class="text-3.5vw text-orange-500 font-bold">¥{{ ((odItem.food?.foodPrice || 0) * odItem.quantity).toFixed(2) }}</p>
+                  </div>
+                </div>
               </div>
-              <div class="flex justify-between items-center py-1.5vw">
-                <span class="text-3.2vw text-gray-700">配送费</span>
-                <span class="text-3.2vw text-gray-800 font-medium">¥{{ item.business?.deliveryPrice || 0 }}</span>
+
+              <!-- 费用汇总 -->
+              <div class="bg-white rounded-2vw p-3vw">
+                <div class="flex justify-between items-center py-1.5vw">
+                  <span class="text-3.2vw text-gray-600">商品小计</span>
+                  <span class="text-3.2vw text-gray-800">¥{{ calculateFoodTotal(item.list).toFixed(2) }}</span>
+                </div>
+                <div class="flex justify-between items-center py-1.5vw">
+                  <span class="text-3.2vw text-gray-600">配送费</span>
+                  <span class="text-3.2vw text-gray-800">¥{{ (item.business?.deliveryPrice || 0).toFixed(2) }}</span>
+                </div>
+                <div class="flex justify-between items-center py-2vw border-t border-gray-200 mt-1vw">
+                  <span class="text-3.5vw text-gray-800 font-bold">订单总价</span>
+                  <span class="text-4vw text-orange-500 font-bold">¥{{ (item.orderTotal || 0).toFixed(2) }}</span>
+                </div>
+              </div>
+
+              <!-- 订单信息 -->
+              <div class="mt-3vw bg-white rounded-2vw p-3vw">
+                <div class="text-3vw text-gray-500 mb-2vw">订单信息</div>
+                <div class="space-y-1.5vw">
+                  <div class="flex justify-between">
+                    <span class="text-3vw text-gray-600">订单编号</span>
+                    <span class="text-3vw text-gray-800">{{ item.orderId }}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-3vw text-gray-600">下单时间</span>
+                    <span class="text-3vw text-gray-800">{{ item.orderDate || '暂无' }}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-3vw text-gray-600">商家名称</span>
+                    <span class="text-3vw text-gray-800">{{ item.business?.businessName || '商家加载中...' }}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-3vw text-gray-600">支付时间</span>
+                    <span class="text-3vw text-gray-800">{{ item.orderDate || '暂无' }}</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -194,6 +296,16 @@ const unpaidOrders = computed(() => {
 const paidOrders = computed(() => {
   return orderArr.value.filter(item => item.orderState === 1)
 })
+
+// 计算商品小计
+const calculateFoodTotal = (list) => {
+  if (!list || !Array.isArray(list)) return 0
+  return list.reduce((total, item) => {
+    const price = item.food?.foodPrice || item.foodPrice || 0
+    const quantity = item.quantity || 0
+    return total + price * quantity
+  }, 0)
+}
 
 // 获取订单列表
 const fetchOrders = async () => {
