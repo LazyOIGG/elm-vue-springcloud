@@ -104,7 +104,7 @@ npm run preview
 
 ```javascript
 const request = axios.create({
-  baseURL: 'http://localhost:13000',  // Spring Cloud 网关地址
+  baseURL: 'http://localhost:9000',  // Spring Cloud 网关地址
   timeout: 10000
 })
 ```
@@ -113,11 +113,11 @@ const request = axios.create({
 
 | 服务               | 端口    | 说明     |
 |------------------|-------|--------|
-| Gateway          | 13000 | API 网关 |
-| Service_Business | 15001 | 商家服务   |
-| Service_Cart     | 15002 | 购物车服务  |
-| Service_Order    | 15003 | 订单服务   |
-| Service_User     | 15004 | 用户服务   |
+| Gateway          | 9000 | API 网关 |
+| Service_Business | 11000-11002 | 商家服务集群   |
+| Service_Cart     | 12000-12002 | 购物车服务集群  |
+| Service_Order    | 13000-13002 | 订单服务集群   |
+| Service_User     | 14000-14002 | 用户服务集群   |
 
 ## 📱 功能模块
 

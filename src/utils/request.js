@@ -6,11 +6,11 @@ import { ElMessage } from 'element-plus'
 通过在这里切换后端端口使用不同版本的后端服务
 1. localhost:8084: Servlet版
 2. localhost:8085: SpringBoot版
-3. localhost:13000: SpringCloud版
+3. localhost:9000: SpringCloud版
 */
 
 const request = axios.create({
-  baseURL: 'http://localhost:13000',
+  baseURL: 'http://localhost:9000',
   timeout: 10000
 })
 
