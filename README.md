@@ -82,7 +82,9 @@ npm install
 npm run dev
 ```
 
-访问 http://localhost:5173 (默认端口)
+访问 http://localhost:8086
+
+> 当前端口由 `vite.config.js` 中的 `server.port = 8086` 指定；如果端口被占用，可在该文件中修改。
 
 ### 构建生产版本
 
@@ -159,7 +161,7 @@ const request = axios.create({
 - 新增地址
 - 编辑地址
 - 删除地址
-- 设置默认地址
+- 从确认订单页选择收货地址
 
 ### 7. 用户认证
 - 用户登录
@@ -179,11 +181,16 @@ const request = axios.create({
 - `POST /CartController/saveCart` - 添加购物车
 - `PUT /CartController/updateCart` - 更新购物车
 - `DELETE /CartController/removeCart` - 删除购物车项
+- `POST /CartController/clearCart` - 清空指定商家的购物车
 
 ### 订单相关
 - `POST /OrdersController/createOrders` - 创建订单
+- `POST /OrdersController/createBatchOrders` - 批量创建订单
 - `POST /OrdersController/getOrdersById` - 订单详情（含明细）
+- `POST /OrdersController/getOrdersByIdSimple` - 查询基础订单信息
 - `POST /OrdersController/listOrdersByUserId` - 用户订单列表
+- `POST /OrdersController/findOrdersByUserAndState` - 按状态查询订单
+- `POST /OrdersController/findOrderHistory` - 查询历史订单
 - `POST /OrdersController/payOrders` - 支付订单
 
 ### 地址相关
@@ -194,9 +201,9 @@ const request = axios.create({
 - `DELETE /DeliveryAddressController/removeDeliveryAddress` - 删除地址
 
 ### 用户相关
-- `POST /UserController/login` - 用户登录
-- `POST /UserController/register` - 用户注册
-- `POST /UserController/checkUserId` - 检查用户是否存在
+- `POST /UserController/getUserByIdByPass` - 用户登录
+- `POST /UserController/saveUser` - 用户注册
+- `POST /UserController/getUserById` - 检查用户是否存在
 
 ## 🎨 页面路由
 
@@ -205,6 +212,7 @@ const request = axios.create({
 | `/`                | Index           | 首页（重定向） |
 | `/index`           | Index           | 首页      |
 | `/discover`        | Discover        | 发现页     |
+| `/cart`            | CartList        | 购物车列表   |
 | `/businessList`    | BusinessList    | 商家列表    |
 | `/businessInfo`    | BusinessInfo    | 商家详情    |
 | `/orders`          | Orders          | 确认订单    |
